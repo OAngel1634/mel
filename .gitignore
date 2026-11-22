@@ -1,0 +1,27 @@
+# Compilacion de Maven (se regenera siempre desde el codigo)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+
+# IntelliJ IDEA (pom.xml es la unica fuente de verdad; subir .idea/ causa merges absurdos)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# NetBeans / VS Code por si alguien abre el repo con otro IDE
+nbproject/
+.vscode/
+
+# Base de datos local de SQLite y archivos temporales de modo WAL
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Logs y temporales de Windows
+*.log
+Thumbs.db
+desktop.ini
