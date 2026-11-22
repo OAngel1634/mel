@@ -25,3 +25,8 @@ nbproject/
 *.log
 Thumbs.db
 desktop.ini
+
+#Frontend (Node / Vite / Electron)
+node_modules/
+ui/dist/
+ui/dist-electron/
