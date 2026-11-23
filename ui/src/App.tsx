@@ -1,122 +1,63 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import { Splash } from './Splash';
 
-function App() {
-  const [count, setCount] = useState(0)
+declare global{
+    interface Window{
+        melApi?: {
+            selectFolder: () => Promise<string | null>;
+            };
+        }
+    }
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+function App(){
+    const [folders, setFolders] = useState<string[]>([]);
+    const [message, setMessage] = useState<string | null>(null);
+    const [showSplash] = useState(true);
+    if(showSplash){
+        return <Splash />;
+        }
+
+    async function handleSelectFolder(){
+        setMessage(null);
+            if(!window.melApi){
+                setMessage('Esta vista debe abrirse desde Electron, no desde un navegador.');
+                return;
+                }
+
+            const selectedPath = await window.melApi.selectFolder();
+
+            if(!selectedPath){
+                return;
+                }
+
+            if(folders.includes(selectedPath)) {
+                setMessage(`La carpeta ya está en la lista: ${selectedPath}`);
+                return;
+                }
+
+            setFolders((prev)  => [...prev, selectedPath]);
+        }
+
+    return(
+        <main style = {{ padding: '24px', fontFamily: 'sans-serif' }}>
+        <h1>Mel - Carpetas Raiz</h1>
+
+        <button onClick={handleSelectFolder}>
+        seleccionar carpeta
         </button>
-      </section>
 
-      <div className="ticks"></div>
+        {message && <p>{message}</p>}
+        {folders.length === 0 ?(
+            <p>Todavia no has seleccionado ningun carpeta.</p>
+            ) : (
+                <ul>
+                {folders.map((folder) => (
+                    <li key={folder}>{folder}</li>
+                    ))}
+                    </ul>
+            )}
+            </main>
+        );
+    }
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+export default App;

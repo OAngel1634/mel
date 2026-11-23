@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "electron": "electron .",
+    "build": "tsc -b && vite build"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -28,11 +28,5 @@
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6"
   },
-  "type": "module",
-  "main": "electron/main.cjs",
-  "scripts": {
-    "dev": "vite",
-    "electron": "electron .",
-    "build": "tsc -b && vite build"
-  }
+  "main": "electron/main.cjs"
 }

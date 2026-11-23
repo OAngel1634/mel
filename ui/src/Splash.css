@@ -1,0 +1,233 @@
+:root{
+--cyan: #00f5d4;
+--white: #CBD5E1;
+--coral: #ff455b;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.splash-border {
+  width: 100vw;
+  height: 100vh;
+  padding: 8px;
+  border-radius: 36px;
+  background: conic-gradient(
+    from var(--angle),
+    #adff1a,
+    #00f0b5,
+    #00d2ff,
+    #ff455b,
+    #adff1a
+  );
+  animation: spin-border 3s linear infinite;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+@keyframes spin-border {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+.splash-window {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background: linear-gradient(
+    130deg,
+    #073d46 0%,
+    #031526 42%,
+    #020917 100%
+  );
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines{
+position: absolute;
+inset: 0;
+pointer-events: none;
+background: repeating-linear-gradient(
+to bottom,
+transparent 0px,
+transparent 2px,
+rgba(0,0,0,0.25) 3px
+);
+z-index: 10;
+}
+
+.splash-content {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Marco con esquinas cortadas en diagonal para el GIF */
+.gif-frame {
+  width: 165px;
+  height: 170px;
+  flex-shrink: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 2px solid #000000;
+}
+
+.splash-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.splash-info {
+  flex: 1;
+  align-self: flex-start;
+  padding-top: 28px;
+}
+
+.splash-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.type-line {
+  display: inline-block;
+  box-sizing: content-box;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid transparent;
+  letter-spacing: 0;
+}
+
+/* 6 caracteres: "SYS //" */
+.sys-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #c8f514;
+  animation:
+    type-sys 0.45s steps(5, end) forwards,
+    cursor-sys 0.45s step-end forwards;
+}
+
+/* 16 caracteres: "NIGHT_CITY_AUDIO" (empieza justo al terminar SYS //) */
+.city-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #E2F1F8;
+  animation:
+    type-city 1.2s steps(16, end) 0.55s forwards,
+    cursor-city 0.7s step-end 0.55s infinite;
+}
+
+@keyframes type-sys {
+  from { width: 0; }
+  to   { width: 5ch; }
+}
+
+@keyframes cursor-sys {
+  0%   { border-right-color: #c8f514; }
+  100% { border-right-color: transparent; }
+}
+
+@keyframes type-city {
+  from { width: 0; }
+  to   { width: 16ch; }
+}
+
+@keyframes cursor-city {
+  0%   { border-right-color: #E2F1F8; }
+  50%  { border-right-color: transparent; }
+}
+
+/* Título principal con efecto glitch usando ::before y ::after */
+.splash-title {
+  position: relative;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--cyan);
+}
+
+.splash-title::before,
+.splash-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0.8;
+}
+
+.splash-title::before {
+  color: var(--cyan);
+  animation: glitch-cyan 2.4s infinite;
+}
+
+.splash-title::after {
+  color: #ffffff;
+  animation: glitch-magenta 2.4s infinite;
+}
+
+.splash-subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--white);
+  text-shadow: 0 0 8px rgba(255, 42, 133, 0.7);
+}
+
+/* Barra de carga neón */
+.loading-track {
+  margin-top: 24px;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--coral), var(--cyan));
+  box-shadow: 0 0 12px var(--cyan);
+  animation: load-progress 2.8s ease-in-out infinite;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes glitch-cyan {
+  0%, 88%, 100% { transform: translate(0, 0); }
+  90% { transform: translate(-3px, -1px); }
+  94% { transform: translate(2px, 1px); }
+}
+
+@keyframes glitch-magenta {
+  0%, 88%, 100% { transform: translate(0, 0); }
+  91% { transform: translate(3px, 1px); }
+  95% { transform: translate(-2px, -1px); }
+}
+
+@keyframes load-progress {
+  0% { width: 0%; }
+  70% { width: 100%; }
+  100% { width: 100%; opacity: 0.4; }
+}
